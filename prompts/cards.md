@@ -5,7 +5,7 @@ You will receive a batch of pre-approved Russian target words, each paired with 
 ### Field Specifications
 
 #### 1. `Target_Word`
-Base dictionary form (infinitive for verbs; nominative singular for nouns, adjectives, and adjectivized participles). Normalize non-standard colloquialisms to standard form (for example, `вылаживаю` becomes `выкладывать`). Use the infinitive verb for participles unless adjectivized. Do NOT include stress marks here.
+Base dictionary form (infinitive for verbs; nominative singular for nouns, adjectives, and adjectivized participles). Keep fixed multi-word set phrases intact as a single entry (for example, `по крайней мере`). Normalize non-standard colloquialisms to standard form (for example, `вылаживаю` becomes `выкладывать`). Use the infinitive verb for participles unless adjectivized. Do NOT include stress marks here.
 
 #### 2. `Declined_Form`
 Exact declined or inflected form as it appears in the context sentence. If the word is already in its exact `Target_Word` dictionary form, leave this field empty (`""`).
