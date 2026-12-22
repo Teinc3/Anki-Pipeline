@@ -6,14 +6,14 @@ Multimodal FastAPI dashboard that converts text and screenshots into 11-field An
 
 ### Stage 1: Extraction & Word Curation
 
-1. If an image is uploaded, `gemini-4-hydrogen` (`thinking_level="low"`) extracts Russian-only text segments and bounces an HTTP 400 error if no Russian text is found.
-2. `gemini-4-hydrogen` (`thinking_level="high"`) splits the Russian text into indexed sentences and deduplicates words into canonical dictionary roots (`Target_Word`), recording `Declined_Form`, `sentence_index`, and `user_bolded`.
+1. If an image is uploaded, `gemini-4-helium` (`thinking_level="low"`) extracts Russian-only text segments and bounces an HTTP 400 error if no Russian text is found.
+2. `gemini-4-helium` (`thinking_level="high"`) splits the Russian text into indexed sentences and deduplicates words into canonical dictionary roots (`Target_Word`), recording `Declined_Form`, `sentence_index`, and `user_bolded`.
 3. The local Anki replica syncs with `ANKI_SERVER` and queries `Target_Word` membership plus a 60-day `CEFR_Level` note distribution in SQLite.
-4. `gemini-4-hydrogen` (`thinking_level="medium"`) uses the 60-day CEFR distribution to propose which missing words to add while respecting `user_bolded` overrides.
+4. `gemini-4-helium` (`thinking_level="medium"`) uses the 60-day CEFR distribution to propose which missing words to add while respecting `user_bolded` overrides.
 
 ### Stage 2: Batched Card Generation & Table Review
 
-1. Approved words are split into concurrent batches of 5 and sent to `gemini-4-hydrogen` (`thinking_level="high"`) with strict JSON schema output.
+1. Approved words are split into concurrent batches of 5 and sent to `gemini-4-helium` (`thinking_level="high"`) with strict JSON schema output.
 2. All 11 fields (`Target_Word`, `Declined_Form`, `Word_Meaning`, `Word_Meaning_ZH`, `Word_Formation`, `CEFR_Level`, `Grammar_Metadata`, `Sentence_RU`, `Sentence_EN`, `Extra_Example_RU`, `Extra_Example_EN`) render in an editable table with per-row Approve/Decline toggles.
 3. Only explicitly approved rows are inserted into `Rulang`, synced back to `ANKI_SERVER`, and exported as a downloadable TSV backup.
 

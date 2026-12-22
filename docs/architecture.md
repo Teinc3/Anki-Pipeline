@@ -6,7 +6,7 @@
 | --- | --- |
 | `prompts/*.md` | System instructions for OCR, root extraction, selection, and card generation |
 | `src/schema.py` | Pydantic models for Gemini Structured Outputs and FastAPI payloads |
-| `src/services/gemini.py` | Async `google-genai` Interactions API wrapper for `gemini-4-hydrogen` |
+| `src/services/gemini.py` | Async `google-genai` Interactions API wrapper for `gemini-4-helium` |
 | `src/services/anki.py` | Async lock + `asyncio.to_thread` wrapper over `anki.collection.Collection` |
 | `src/app.py` | FastAPI endpoints, HMAC session cookie auth, and static dashboard serving |
 | `src/main.py` | Uvicorn application entrypoint |
@@ -57,7 +57,7 @@ Edit the markdown files under `prompts/` directly without changing Python code:
 
 | Prompt | Model & Reasoning | Output Mode |
 | --- | --- | --- |
-| `prompts/ocr.md` | `gemini-4-hydrogen` (`low`) | Plain Russian text |
-| `prompts/roots.md` | `gemini-4-hydrogen` (`high`) | `ExtractionResult` JSON |
-| `prompts/selection.md` | `gemini-4-hydrogen` (`medium`) | `SelectionResult` JSON |
-| `prompts/cards.md` | `gemini-4-hydrogen` (`high`) | `CardBatchResult` JSON |
+| `prompts/ocr.md` | `gemini-4-helium` (`low`) | Plain Russian text |
+| `prompts/roots.md` | `gemini-4-helium` (`high`) | `ExtractionResult` JSON |
+| `prompts/selection.md` | `gemini-4-helium` (`medium`) | `SelectionResult` JSON |
+| `prompts/cards.md` | `gemini-4-helium` (`high`) | `CardBatchResult` JSON |

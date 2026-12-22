@@ -17,7 +17,7 @@ from src.schema import (
 from src.services.anki import normalize_word
 
 
-MODEL_ID: Literal["gemini-4-hydrogen"] = "gemini-4-hydrogen"
+MODEL_ID: Literal["gemini-4-helium"] = "gemini-4-helium"
 PROMPTS_DIR = Path(__file__).resolve().parents[2] / "prompts"
 
 
